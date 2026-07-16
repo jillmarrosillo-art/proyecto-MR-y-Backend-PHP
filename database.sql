@@ -16,13 +16,14 @@ CREATE TABLE IF NOT EXISTS estudiantes (
     correo VARCHAR(100) NOT NULL UNIQUE,
     carrera_id INT NOT NULL,
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (carrera_id) REFERENCES carreras(id) 
-        ON DELETE RESTRICT 
-        ON UPDATE CASCADE
-) ENGINE=InnoDB;
 
 INSERT INTO carreras (nombre, codigo_carrera) VALUES 
 ('Ingeniería de Sistemas', 'ING-SIS'),
 ('Administración de Empresas', 'ADM-EMP'),
 ('Diseño Gráfico', 'DIS-GRA'),
 ('Contaduría Pública', 'CON-PUB');
+
+FOREIGN KEY (carrera_id) REFERENCES carreras(id) 
+    ON DELETE RESTRICT 
+    ON UPDATE CASCADE
+) ENGINE=InnoDB;
